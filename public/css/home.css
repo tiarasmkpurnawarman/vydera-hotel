@@ -1,0 +1,393 @@
+/* Navbar */
+*{
+    font-family: "Montserrat";
+}
+.navbar {
+    background-color: rgb(0, 0, 0);
+}
+.nav-link {
+    color: #fff !important;
+    transition: ease all 0.5s;
+    font-family: "Montserrat";
+    font-size: 16px;
+}
+.nav-link:hover,
+.nav-link.active {
+    color: #e6820f !important;
+    font-weight: 600;
+}
+
+/* Hero */
+#hero {
+    position: relative;
+    height: 620px;
+    margin-top: -100px;
+    padding-top: 80px;
+    background-image: url("../images/hero.jpg");
+    background-position: center;
+    background-size: cover;
+}
+
+#hero::after {
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    left: 0;
+    top: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+#hero .container {
+    position: relative;
+    height: 100%;
+    z-index: 1;
+}
+#hero .title h2 {
+    font-size: 48px;
+    font-family: "Montserrat";
+}
+#hero .title h3 {
+    font-family: "Montserrat";
+}
+#hero .title h1 {
+    font-size: 80px;
+    color: #ffff;
+    font-family: "Montserrat";
+    font-weight: 1000;
+    -webkit-text-stroke: 1px;
+    -webkit-text-stroke-color: #e6820f;
+    -webkit-text-stroke-width: 2px;
+}
+#hero .title p {
+    font-family: "Montserrat" !important;
+    font-size: 26px;
+    font-weight: 200;
+}
+#hero form {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+#about{
+    background-color: rgb(0, 0, 0);
+}
+#form{
+    background-color: rgb(19, 19, 19); 
+
+}
+#form .reservasi{
+    color: #0400ff;
+    font-family: "Montserrat";
+}
+#form .container{
+    height: 170px;
+    align-items: flex;
+    text-align: center;
+}
+
+/* Facilities */
+#facilities h3 {
+    font-family: "Oswald";
+}
+
+/* Room */
+#room,
+#detailfacilities {
+    background-color: #000;
+}
+
+footer {
+    background-color: #000;
+    padding: 30px 0;
+}
+footer .container {
+    font-family: "Oswald";
+    font-size: 18px;
+}
+footer .socmed {
+    font-size: 40px;
+}
+
+#heroImage {
+    position: relative;
+    height: 620px;
+    margin-top: -100px;
+    padding-top: 80px;
+    overflow: hidden;
+}
+#heroImage video {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: 0;
+}
+#heroImage .container {
+    position: relative;
+    height: 100%;
+    z-index: 1;
+}
+#heroImage .title h2 {
+    font-size: 48px;
+    font-family: "Teko";
+}
+#heroImage .title h1 {
+    font-size: 100px;
+    color: #222222;
+    font-family: "Oswald";
+    font-weight: 800;
+    -webkit-text-stroke-width: 2px;
+    -webkit-text-stroke-color: #fff;
+    text-shadow: 0px 0px 10px rgba(255, 255, 255, 0.9);
+}
+#heroImage .title p {
+    font-family: "Montserrat" !important;
+    font-size: 26px;
+    font-weight: 200;
+}
+#heroImage form {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+#heroImage::after {
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    left: 0;
+    top: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Statement */
+#statement p {
+    text-align: justify;
+}
+
+/* detailfacilities */
+#detailfacilities {
+    font-family: "Nunito";
+}
+#detailfacilities .facilities-photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-auto-rows: 180px;
+    grid-auto-flow: dense;
+    grid-gap: 5px;
+    padding: 5px;
+}
+.facilities-photos img {
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    object-fit: cover;
+    z-index: 1;
+    opacity: 0.7;
+}
+.facilities-photos img:hover {
+    opacity: 1;
+}
+.facilities-photos img:nth-child(1) {
+    grid-row: span 2;
+}
+.facilities-photos img:nth-child(5) {
+    grid-row: span 2;
+}
+.facilities-photos img:nth-child(11) {
+    grid-column: span 2;
+}
+
+/* Tagline */
+#tagline {
+    min-height: 200px;
+    background-image: url("../images/hero.jpg");
+    background-position: center;
+    background-attachment: fixed;
+    background-size: cover;
+}
+#tagline p {
+    font-size: 34px;
+    font-weight: 600;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #fff;
+    font-family: "Oswald";
+    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* Fasilitas Kamar */
+#room .fasilitas-kamar img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+}
+#fasilitas {
+    margin-top: 50px;
+    text-align: center;
+    margin-bottom: 50px;
+    background-color: #e6820f;
+}
+#fasilitas-body{
+    padding-top: 20px;
+    background-color: black;
+    padding-bottom: 20px;
+}
+#fasilitas-body .teks{
+    margin-top: 0;
+    color: white;
+    background-color: black;
+}
+.fasilitas-card {
+    margin-top: 50px;
+    text-align: center;
+    display: flex;
+}
+.fasilitas-card .container {
+    margin-top:45px ;
+}
+#fasilitas .fasilitas-card .home{
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+    width:400px;
+    margin-left: 80px;
+    padding-top: 2px;
+    padding-bottom: 15px;
+    padding-left: 2px ;
+    padding-right: 2px;
+    align-items: center;
+}
+.card-img{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 240px;
+}
+.fasilitas-group {
+    margin-top: 50px;
+    text-align: center;
+    display: flex;
+}
+.fasilitas-group .container {
+    margin-top:45px ;
+}
+#testimony{
+    background-color: #e6820f;
+}
+#fasilitas h1{
+    color: #fff;
+    /* font-family: "Montserrat"; */
+    font-weight: 1000;
+    -webkit-text-stroke: 1px;
+    -webkit-text-stroke-color: #000000;
+    -webkit-text-stroke-width: 1px;
+}
+
+/* Navbar */
+.navbar {
+    padding: 6px 0 !important;
+}
+
+.navbar .navbar-brand {
+    padding: 0;
+}
+
+.navbar .navbar-brand img {
+    width: 155px !important;
+    height: 70px;
+    object-fit: contain;
+}
+
+.navbar .nav-link {
+    font-size: 15px !important;
+}
+
+.navbar .tombol .btn {
+    font-size: 14px;
+    padding: 8px 22px !important;
+}
+
+.navbar .notif {
+    font-size: 14px;
+}
+
+/* Footer */
+footer {
+    padding: 20px 0 !important;
+}
+
+footer hr {
+    margin: 0 0 18px;
+}
+
+footer .container {
+    font-size: 16px !important;
+}
+
+footer img {
+    width: 165px !important;
+    height: 85px;
+    object-fit: contain;
+}
+
+footer p {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+footer ul {
+    margin-bottom: 0;
+}
+
+footer ul li {
+    font-size: 15px;
+    margin-bottom: 8px !important;
+}
+
+footer h4 {
+    font-size: 19px;
+}
+
+footer .socmed {
+    font-size: 30px !important;
+}
+
+footer .socmed i {
+    margin-right: 6px;
+}
+
+/* Logo dan Nama Hotel */
+.navbar .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+}
+
+.navbar .navbar-brand img {
+    width: 65px !important;
+    height: 65px !important;
+    object-fit: contain;
+}
+
+.navbar .nama-hotel {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 500;
+    color: #FFFFFF;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.navbar .nama-hotel:hover {
+    color: #E7C896;
+}
+
+@media (max-width: 768px) {
+    .navbar .navbar-brand img {
+        width: 50px !important;
+        height: 50px !important;
+    }
+
+    .navbar .nama-hotel {
+        font-size: 21px;
+    }
+}

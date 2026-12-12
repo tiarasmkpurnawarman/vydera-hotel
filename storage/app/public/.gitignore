@@ -1,0 +1,12 @@
+*
+!.gitignore
+!kamar/
+!kamar/**
+!fasilitas/
+!fasilitas/**
+!fasilitas_hotel/
+!fasilitas_hotel/**
+
+/public/storage
+/public/storage_backup
+*.sql
