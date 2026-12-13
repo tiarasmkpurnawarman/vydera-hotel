@@ -11,19 +11,19 @@
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
                 @endif
-                <h3>Daftar Reservasi Hotel</h3>
-                <hr class="my-4">
-                <table id="example" class="table table-dark table-hover table-striped">
+                <h5>Daftar Reservasi Vydera Hotel</h5>
+                <hr>
+                <table id="example" class="table table-hover table-striped">
                     <thead>
                         <tr>
-                            <th>No</th>
-                            <th>No. Reservasi</th>
-                            <th>Pemesan</th>
-                            <th>Tipe Kamar</th>
-                            <th>Tamu</th>
-                            <th>Jumlah</th>
-                            <th>Tanggal Datang</th>
-                            <th>Aksi</th>
+                            <th class="bg-dark py-3 text-light">No</th>
+                            <th class="bg-dark py-3 text-light">No. Reservasi</th>
+                            <th class="bg-dark py-3 text-light">Pemesan</th>
+                            <th class="bg-dark py-3 text-light">Tipe Kamar</th>
+                            <th class="bg-dark py-3 text-light">Tamu</th>
+                            <th class="bg-dark py-3 text-light">Jumlah</th>
+                            <th class="bg-dark py-3 text-light">Tanggal Datang</th>
+                            <th class="bg-dark py-3 text-light">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -35,7 +35,7 @@
                             <td>{{ $item->kamar->tipe }}</td>
                             <td>{{ $item->jml_tamu }}</td>
                             <td>{{ $item->jml_kamar }}</td>
-                            <td>{{ \Carbon\Carbon::parse($item->tgl_datang)->subDays(1)->isoFormat('DD MMMM Y') }}</td>
+                            <td>{{ \Carbon\Carbon::parse($item->tgl_datang)->isoFormat('DD MMMM YYYY') }}</td>
                             <td>
                                 @if($item->status == 'dibayar')
                                 <a href="/reservasi/checkin/{{ $item->id }}" class="btn btn-primary btn-sm rounded-5 w-75"

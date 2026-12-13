@@ -10,7 +10,7 @@
                     <img src="/storage/kamar/{{ $item->photo }}" alt="" class="w-100 img-thumbnail">
                 </div>
                 <div class="col-4">
-                    <h3 class="text-success">{{ $item->tipe }}</h3>
+                    <h3 style="color: #b85c00;">{{ $item->tipe }}</h3>
                     <p>Harga Per Malam : Rp. {{ number_format($item->harga,2,',','.') }}</p>
                     <p>Jumlah Tersedia : {{ $jmlKamar[$item->id] }}</p>
                     <ul>

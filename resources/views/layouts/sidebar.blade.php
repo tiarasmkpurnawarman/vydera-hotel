@@ -28,6 +28,29 @@
         </li>
         <li class="nav-item nav-category"><span class="nav-link">Master Data</span></li>
 
+        @php
+    $pesanMasuk = \App\Models\Pesan::whereNotNull('pelanggan_id')
+        ->where(function ($query) {
+            $query->whereNull('balasan')
+                ->orWhereHas('chatTerakhir', function ($chat) {
+                    $chat->where('pengirim', 'pelanggan');
+                });
+        })->count();
+        @endphp
+        <li class="nav-item">
+            <a class="nav-link" href="/pesan">
+                <span class="menu-title">
+                    Pesan Masuk
+                    @if($pesanMasuk > 0)
+                        <span class="badge bg-danger rounded-pill ms-2">
+                            {{ $pesanMasuk }}
+                        </span>
+                    @endif
+                </span>
+                <i class="icon-envelope menu-icon"></i>
+            </a>
+        </li>
+        
         @if (auth('admin')->user()->level == 'admin')
             <li class="nav-item">
                 <a class="nav-link" href="/user">
@@ -36,6 +59,8 @@
                 </a>
             </li>
         @endif
+
+       
 
         <li class="nav-item">
             <a class="nav-link" href="/kamar">

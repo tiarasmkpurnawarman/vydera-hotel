@@ -5,7 +5,7 @@
         <div class="col-12">
             <div class="card rounded-5">
                 <div class="card-body">
-                    <h5>Data Tamu Hotel Hebat</h5>
+                    <h5>Data Tamu Hotel</h5>
 
                     @if(session('info'))
                     <div class="alert alert-success alert-dismissible fade show text-center" role="alert">

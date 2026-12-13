@@ -45,28 +45,48 @@
                 </ul>
                 <div class="tombol d-flex align-items-center">
                     @auth('web')
-                        @php
-                            $pesan = \App\Models\Reservasi::where('pelanggan_id', auth()->user()->id)
-                                ->where('status', 'dipesan')
-                                ->get();
-                            $jmlNotif = $pesan->count();
-                        @endphp
-                        <a href="/getreservasi"
-                            class="d-flex text-decoration-none align-items-center me-3 position-relative">
-                            <i class="fas fa-bell fs-3 me-2" style="color: rgb(255, 213, 0) !important"></i>
-                            @if ($jmlNotif > 0)
-                                <sup class="badge text-bg-danger rounded-pill position-absolute"
-                                    style="top: 2px; left: 7px;"
-                                    title="{{ $jmlNotif }} Pesanan Kamar Anda Belum Dibayar Cek Sekarang!!">{{ $jmlNotif }}</sup>
-                            @endif
-                            <div class="notif">
-                                <span class="text-light">Reservasi Anda</span>
-                                <hr class="m-0 text-light">
-                                <span style="color: rgb(255, 136, 0) !important">{{ auth()->user()->nama }}</span>
-                            </div>
-                        </a>
-                        <a href="/logoutuser" class="btn rounded-0 shadow fw-bold px-4"
-                            style="background-color: rgb(255, 136, 0) !important">LOGOUT</a>
+                    @php
+                        $jmlNotif = \App\Models\Reservasi::where('pelanggan_id', auth('web')->id())
+                            ->where('status', 'dipesan')->count();
+
+                        $jmlPesan = \App\Models\Pesan::where('pelanggan_id', auth('web')->id())
+                            ->whereNotNull('balasan')
+                            ->where('dibaca', false)->count();
+                    @endphp
+                    <a href="/profil" class="text-decoration-none me-4" title="Profil Saya">
+                        <i class="fas fa-user-circle fs-4" style="color: #e6820f;"></i>
+                    </a>
+                    <a href="/pesansaya" class="text-decoration-none position-relative me-4"
+                        title="Pesan Saya" aria-label="Pesan Saya, {{ $jmlPesan }} balasan baru">
+                        <i class="fas fa-envelope fs-4" style="color: #e6820f;"></i>
+                        @if($jmlPesan > 0)
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                {{ $jmlPesan }}
+                            </span>
+                        @endif
+                    </a>
+                    <a href="/getreservasi"
+                        class="d-flex text-decoration-none align-items-center me-3 position-relative">
+                        <i class="fas fa-bell fs-3 me-2" style="color: rgb(255, 213, 0) !important"></i>
+                        @if($jmlNotif > 0)
+                            <sup class="badge text-bg-danger rounded-pill position-absolute"
+                                style="top: 2px; left: 7px;"
+                                title="{{ $jmlNotif }} reservasi Anda belum dibayar">
+                                {{ $jmlNotif }}
+                            </sup>
+                        @endif
+                        <div class="notif">
+                            <span class="text-light">Reservasi Anda</span>
+                            <hr class="m-0 text-light">
+                            <span style="color: rgb(255, 136, 0) !important">
+                                {{ auth('web')->user()->nama }}
+                            </span>
+                        </div>
+                    </a>
+                    <a href="/logoutuser" class="btn rounded-0 shadow fw-bold px-4"
+                        style="background-color: rgb(255, 136, 0) !important">
+                        LOGOUT
+                    </a>
                     @elseif(Auth::guard('web')->guest())
                         @auth('admin')
                             <a href="/dashboard" class="btn btn-success rounded-0 shadow fw-bold px-4 me-2">DASHBOARD</a>
@@ -88,43 +108,40 @@
     {{-- End of Content --}}
 
     {{-- Footer --}}
-    <footer>
-        <hr style="color: orange !important">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-5">
-                    <img src="/images/	logo-hotel.png" alt="" style="width: 200px">
-                    <p class="text-light"> Kenyamanan dan keindahan dalam setiap momen menginap. <br> Vydera </p>
+    <footer class="footer-vydera">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-7 mb-4 mb-md-0">
+                <div class="footer-brand">
+                    <img src="/images/logo-hotel.png" alt="Vydera Hotel">
+                    <span>Vydera Hotel</span>
                 </div>
-                <div class="col-4">
-                    <ul class="list-unstyled">
-                        <li class="text-light mb-2">
-                            <i class="fas fa-phone text-info" style="color: orange !important"></i>
-                            <span class="ms-2"> +62 812-0000-0000</span>
-                        </li>
-                        <li class="text-light mb-2">
-                            <i class="fas fa-map-marker-alt text-info" style="color: orange !important"></i>
-                            <span class="ms-2"> Jl. Pesisir Indah No. 18, Bali, Indonesia</span>
-                        </li>
-                        <li class="text-light">
-                            <i class="fas fa-envelope text-info" style="color: orange !important"></i>
-                            <span class="ms-2">VyderaHotel@gmail.com</span>
-                        </li>
-                    </ul>
-                </div>
-                <div class="col-3">
-                    <h4 class="text-light">Share and Like</h4>
-                    <div class="socmed">
-                        <i class="fab fa-facebook-square text-primary"></i>
-                        <i class="fab fa-instagram-square text-danger"></i>
-                        <i class="fab fa-tiktok text-light"></i>
-                        <i class="fab fa-telegram-plane text-info"></i>
-                        <i class="fab fa-youtube text-danger"></i>
-                    </div>
-                </div>
+                <p class="footer-description">
+                    Kenyamanan dan keindahan dalam setiap momen menginap.
+                </p>
+            </div>
+            <div class="col-md-5">
+                <ul class="footer-contact">
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <span>+62 812-0000-0000</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Jl. Pesisir Indah No. 18, Bali, Indonesia</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span>VyderaHotel@gmail.com</span>
+                    </li>
+                </ul>
             </div>
         </div>
-    </footer>
+        <div class="footer-copyright">
+            &copy; {{ date('Y') }} Vydera Hotel. All Rights Reserved.
+        </div>
+    </div>
+</footer>
     {{-- End of Footer --}}
     <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 

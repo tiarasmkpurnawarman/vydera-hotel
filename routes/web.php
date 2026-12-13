@@ -12,13 +12,30 @@ use App\Http\Controllers\ReservasiController;
 use App\Http\Controllers\UserLoginController;
 use App\Http\Controllers\FasilitasHotelController;
 use App\Http\Controllers\FasilitasKamarController;
+use App\Http\Controllers\PesanController;
+
 
 // Frontend
 Route::get('/', [FrontendController::class, 'home'])->name('home');
 Route::get('/rooms', [FrontendController::class, 'kamar']);
 Route::get('/facilities', [FrontendController::class, 'fasilitas']);
 Route::post('/getFasilitashById', [FrontendController::class, 'getFasilitashById']);
+
+// kontak
 Route::get('/kontak', [FrontendController::class, 'kontak']);
+
+Route::middleware('IsPelanggan')->group(function () {
+    Route::post('/kontak', [PesanController::class, 'store'])->middleware('throttle:5,1');
+    Route::get('/pesansaya', [PesanController::class, 'pesanSaya']);
+    Route::patch('/pesansaya/{pesan}/baca', [PesanController::class, 'baca']);
+    Route::post('/pesansaya/{pesan}/balas', [PesanController::class, 'balasPelanggan'])->middleware('throttle:30,1');
+});
+
+Route::middleware(['IsAdmin', 'OnlyAdmin'])->group(function () {
+    Route::get('/pesan', [PesanController::class, 'index']);
+    Route::put('/pesan/{pesan}/balas', [PesanController::class, 'balas']);
+    Route::delete('/pesan/{pesan}', [PesanController::class, 'destroy']);
+});
 
 Route::get('/loginuser', [UserLoginController::class, 'index'])->name('login.pelanggan')->middleware('IsGuest');
 
@@ -124,4 +141,11 @@ Route::middleware('IsPelanggan')->group(function (){
     Route::get('/bayarinvoice/{reservasi}', [FrontendController::class, 'bayarReservasi']);
     Route::post('/konfirmasibayar', [FrontendController::class, 'konfirmasiBayar']);
     Route::get('/cetakinvoice/{reservasi}', [FrontendController::class, 'cetakInvoice']);
+    Route::get('/profil', [UserLoginController::class, 'profil']);
+    Route::post('/profil', [UserLoginController::class, 'updateProfil']);
+});
+
+Route::middleware(['IsAdmin', 'OnlyAdmin'])->group(function () {
+    Route::get('/pesan', [PesanController::class, 'index']);
+    Route::delete('/pesan/{pesan}', [PesanController::class, 'destroy']);
 });

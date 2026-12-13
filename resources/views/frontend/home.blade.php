@@ -14,7 +14,7 @@
             <div class="row w-100 d-flex justify-content-center align-items-center">
                 <div class="col-12">
                     <div class="title">
-                        <h1 class="text-center fw-normal">Vydera </h1>
+                        <h1 class="text-center fw-normal">Vydera Hotel</h1>
                         <p class="lead text-light text-center">Temukan kenyamanan dalam setiap perjalanan.</p>
                     </div>
                 </div>
@@ -93,11 +93,15 @@
     <section id="about" class="py-5 mb-0">
         <div class="container py-5 mb-0">
             <h1 class="text-center text-light  mb-4">ABOUT US</h1>
-            <p class="lead text-center text-light">Vydera menghadirkan pengalaman menginap yang memadukan kenyamanan,
-                keindahan arsitektur, dan suasana tepi laut yang menenangkan. Setiap kamar dirancang untuk memberikan ruang
-                beristirahat yang nyaman, dilengkapi dengan fasilitas modern dan pelayanan yang hangat. Baik untuk
-                perjalanan bisnis, liburan keluarga, maupun momen istimewa bersama orang terdekat, Vydera siap menjadi
-                bagian dari perjalanan Anda..</p>
+            <p class="lead text-center text-light">Vydera Hotel menghadirkan pengalaman menginap yang memadukan keindahan
+                arsitektur klasik, sentuhan interior modern, dan suasana tepi laut yang menenangkan. Dengan desain yang
+                elegan serta pemandangan alam yang memikat, Vydera Hotel menawarkan suasana yang hangat dan eksklusif untuk
+                menikmati waktu istirahat yang berkualitas.</p>
+            <p class="lead text-center text-light">Setiap kamar dirancang dengan memperhatikan kenyamanan dan kebutuhan para
+                tamu, mulai dari tempat tidur yang nyaman, interior yang berkelas, hingga fasilitas modern yang menunjang
+                aktivitas selama menginap. Para tamu juga dapat menikmati berbagai fasilitas unggulan, seperti kolam renang
+                terbuka dengan pemandangan laut, restoran dengan beragam pilihan hidangan, layanan spa dan relaksasi, pusat
+                kebugaran, serta ruang pertemuan untuk berbagai kebutuhan bisnis dan acara istimewa.</p>
         </div>
     </section>
     {{-- End of About --}}
@@ -164,7 +168,7 @@
                         <div class="col-6 text-light ps-5">
                             <h3 class="text-info" style="color: rgb(255, 136, 0) !important">{{ $item->tipe }} Room</h3>
                             <p>{{ $item->detail }}</p>
-                            <h5 class="text-success">Fasilitas Kamar</h5>
+                            <h5 class="judul-fasilitas">Fasilitas Kamar</h5>
                             <ul>
                                 @foreach ($item->detailfasilitas as $fasilitas)
                                     <li>{{ $fasilitas->fasilitas->nama }}</li>
@@ -181,7 +185,7 @@
                             <h3 class="text-info" style="color: rgb(255, 136, 0) !important">{{ $item->tipe }} Room
                             </h3>
                             <p>{{ $item->detail }}</p>
-                            <h5 class="text-success">Fasilitas Kamar</h5>
+                            <h5 class="judul-fasilitas">Fasilitas Kamar</h5>
                             <ul>
                                 @foreach ($item->detailfasilitas as $fasilitas)
                                     <li>{{ $fasilitas->fasilitas->nama }}</li>

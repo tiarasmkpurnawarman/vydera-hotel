@@ -57,7 +57,7 @@
                     <div class="row align-items-center">
                         <div class="col-4">
                             <img src="/images/nofile.png" alt="" class="w-100" id="img-preview"
-                                style="width: 100%"; height="300px; object-it:cover;">
+                                style="width: 100%; height: 300px; object-fit: contain;">
                         </div>
                         <div class="col-8">
                             <form action="/konfirmasibayar" method="post" enctype="multipart/form-data">
@@ -69,7 +69,7 @@
                                         onchange="return previewPhoto(event)" required>
                                 </div>
                                 <button type="submit" class="btn text-light rounded-0 btn-lg mt-3"
-                                    style="background-color: rgb(35, 142, 27)"
+                                    style="background-color: #e6820f"
                                     onclick="return confirm('Yakin Data Pembayaran Ini Akan Dikonfirmasi?')">KONFIRMASI
                                     PEMBAYARAN</button>
                             </form>

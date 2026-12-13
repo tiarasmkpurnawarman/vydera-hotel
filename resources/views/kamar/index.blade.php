@@ -181,27 +181,27 @@
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-6 detail">
-                            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Pariatur est maiores culpa, dolorem
-                                ipsam architecto voluptas eius! Dolore accusantium praesentium, similique, quod reiciendis
-                                tenetur fugit pariatur quo explicabo incidunt iusto numquam veniam hic amet dolorem.
-                                Similique architecto suscipit nostrum, veritatis quis adipisci sunt quos illum assumenda
-                                reiciendis officiis ab voluptatem?</p>
-                            <h5>Fasilitas :</h5>
+                            <p>Nikmati pengalaman menginap yang nyaman di Vydera Hotel dengan desain interior
+                                elegan dan suasana yang menenangkan. Setiap kamar dilengkapi dengan fasilitas
+                                modern, tempat tidur berkualitas, serta area istirahat yang dirancang untuk
+                                memberikan kenyamanan maksimal. Pilihan ideal untuk perjalanan bisnis,
+                                liburan keluarga, maupun momen istimewa bersama orang terdekat.</p>
+                            <h5>Fasilitas Kamar :</h5>
                             <ul>
-                                <li>Kasur dengan ukuran King Size dan Twin Bed</li>
-                                <li>Bak mandi dan pancuran</li>
-                                <li>Pembuat Kopi dan Teh</li>
-                                <li>Akses internet nirkabel berkecepatan tinggi</li>
-                                <li>Akses gratis ke kolam renang, pusat kebugaran, dan fasilitas olahraga lainnya</li>
-                                <li>LED TV 32 inch</li>
-                                <li>Layanan merapikan tempat tidur</li>
+                                <li>Tempat tidur King Size atau Twin Bed</li>
+                                <li>Kamar mandi pribadi dengan bathtub dan shower</li>
+                                <li>Fasilitas pembuat kopi dan teh</li>
+                                <li>Akses Wi-Fi gratis</li>
+                                <li>Akses kolam renang dan pusat kebugaran</li>
+                                <li>TV LED 32 inci</li>
+                                <li>Layanan kebersihan kamar</li>
                             </ul>
                             <hr class="my-4">
-                            <h5>Detail kamar :</h5>
+                            <h5>Detail Kamar :</h5>
                             <div class="row ruang">
                                 <div class="col-3">
                                     <div class="card">
-                                        <div class="card-header text-center ">
+                                        <div class="card-header text-center">
                                             <i class="icon-wallet"></i> X001
                                         </div>
                                         <div class="card-body text-center p-2 fw-bold bg-secondary">

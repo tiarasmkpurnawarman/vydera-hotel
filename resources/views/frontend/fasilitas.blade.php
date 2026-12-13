@@ -7,9 +7,9 @@
             <div class="row w-100 d-flex justify-content-center align-items-center">
                 <div class="col-8">
                     <div class="title text-center">
-                        <h3 class="fs-1">FASILITAS</h3>
-                        <h1 class="text-center fw-normal">Vydera </h1>
-                        <p class="lead text-light text-center">Temukan kenyamanan dalam setiap perjalanan.</p>
+                        <h3 class="fs-1">FASILITAS DI</h3>
+                        <h1 class="text-center fw-normal">Vydera Hotel</h1>
+                        <p class="lead text-light text-center">Nikmati fasilitas terbaik untuk melengkapi pengalaman menginap Anda.</p>
                     </div>
                 </div>
             </div>
@@ -26,9 +26,8 @@
                     <p class="lead bg-light p-3 fst-italic fw-semibold text-center shadow">Setiap hari kita bertanya,
                         'Bagaimana kita bisa membuat pelanggan ini senang?' Bagaimana kita bisa maju dalam inovasi dengan
                         melakukan ini, karena jika tidak, orang lain akan melakukannya.</p>
-                    <p>Nikmati berbagai fasilitas yang dirancang untuk melengkapi pengalaman menginap Anda. Mulai dari kolam
-                        renang dengan pemandangan yang menenangkan, restoran dengan pilihan hidangan istimewa, hingga ruang
-                        pertemuan untuk menunjang kebutuhan bisnis dan acara pribadi.</p>
+                    <p>Vydera Hotel menyediakan berbagai fasilitas dan layanan yang dirancang untuk memenuhi kebutuhan Anda selama menginap. Nikmati waktu bersantai di kolam renang dengan suasana yang menyegarkan, manjakan diri dengan beragam sajian kuliner istimewa di restoran, serta tetap aktif dan bugar dengan fasilitas pusat kebugaran yang dilengkapi berbagai peralatan olahraga modern. Setiap fasilitas dihadirkan dengan memperhatikan kenyamanan, kebersihan, dan keindahan lingkungan agar Anda dapat menikmati setiap momen dengan lebih menyenangkan.</p>
+                    <p>Bagi Anda yang melakukan perjalanan bisnis, Vydera Hotel menyediakan ruang pertemuan dengan suasana profesional dan tata ruang yang nyaman untuk mendukung berbagai kegiatan, mulai dari rapat, seminar, hingga acara pribadi. Tersedia pula area parkir yang luas dan tertata untuk memudahkan mobilitas para tamu. Dengan perpaduan desain interior yang elegan, suasana tepi laut yang menenangkan, serta pelayanan yang ramah dan penuh perhatian, Vydera Hotel berkomitmen menghadirkan pengalaman menginap yang berkesan, baik untuk perjalanan bisnis, liburan keluarga, maupun waktu istimewa bersama orang tercinta.</p>
                 </div>
             </div>
         </div>
@@ -38,10 +37,10 @@
     {{-- detail --}}
     <section id="detailfacilities">
         <div class="container py-5 text-light">
-            <h1 class="text-center mb-5 text-light">HOTEL Vydera </h1>
+            <h1 class="text-center mb-5 text-light"> Vydera Hotel </h1>
             <div class="row">
                 <div class="col-4">
-                    <h4>Fasilitas Hotel Vydera </h4>
+                    <h4>Fasilitas Vydera Hotel</h4>
                     <ul>
                         @foreach ($fasilitas as $fas)
                             <li class="text-danger"><a href="" data-bs-toggle="modal" data-bs-target="#detailModal"
@@ -95,7 +94,7 @@
                         <img src="" alt="" class="img">
                     </div>
                     <div class="row detail">
-                        <p class="text-center mt-3">Kolam Renang di Cristal Hotel adalah fasilitas rekreasi yang menawarkan
+                        <p class="text-center mt-3">Kolam Renang di Vydera Hotel adalah fasilitas rekreasi yang menawarkan
                             pengalaman berenang yang menyenangkan dan tempat yang ideal untuk berenang, relaksasi, dan
                             menikmati waktu bersama keluarga atau teman.</p>
                     </div>

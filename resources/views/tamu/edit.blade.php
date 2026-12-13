@@ -5,7 +5,7 @@
         <div class="col-8">
             <div class="card">
                 <div class="card-body">
-                    <h3 class="card-title d-flex justify-content-center">Form Edit Tamu Hotel Hebat</h3>
+                    <h3 class="card-title d-flex justify-content-center">Form Edit Tamu Hotel Vydera</h3>
                     <p class="card-description d-flex justify-content-center">Isi data di bawah ini dengan lengkap!</p>
 
                     <form action="/tamu" class="forms-sample" method="post" enctype="multipart/form-data">

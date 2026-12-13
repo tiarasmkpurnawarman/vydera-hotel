@@ -168,7 +168,7 @@
                         <h1 class="nama-hotel">Vydera Hotel</h1>
                         <p class="alamat mb-1">Jl. Pesisir Indah No. 18, Bali, Indonesia</p>
                         <p class="alamat mb-1">+62 812-0000-0000</p>
-                        <p class="alamat mb-0">info@vyderahotel.test</p>
+                        <p class="alamat mb-0">VyderaHotel@gmail.com</p>
                     </div>
                     <div class="col-3 text-end">
                         @if(is_file(public_path('images/logo-hotel.png')))
@@ -281,7 +281,7 @@
                             <i class="fas fa-phone me-2"></i>+62 812-0000-0000
                         </p>
                         <p class="mb-0">
-                            <i class="fas fa-envelope me-2"></i>info@vyderahotel.test
+                            <i class="fas fa-envelope me-2"></i>VyderaHotel@gmail.com
                         </p>
                     </div>
                 </div>

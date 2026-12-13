@@ -42,7 +42,6 @@
 						Registrasi akun pelanggan 
 					</span>
 				</div>
-
 				<form class="login100-form validate-form" action="/registeruser" method="POST" >
                     @csrf
 					<div class="wrap-input100 m-b-26" >
@@ -97,7 +96,7 @@
 					</div>
 
 					<div class="container-login100-form-btn mt-3">
-						<button class="login100-form-btn">
+						<button class="login100-form-btn" style="background-color: rgb(255, 136, 0) !important">
 							Registerasi
 						</button>
 					</div>

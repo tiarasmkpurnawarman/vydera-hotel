@@ -58,7 +58,7 @@ class UserController extends Controller
     public function edit(User $user)
     {
         $data = [
-            'title' => 'Edit Profile User',
+            'title' => 'Edit Profil Pengguna',
             'page' => 'user',
             'user' => $user
         ];

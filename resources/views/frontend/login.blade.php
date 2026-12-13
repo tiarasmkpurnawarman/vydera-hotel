@@ -74,16 +74,14 @@
                         @enderror
 						<span class="focus-input100"></span>
 					</div>
-
 					<div class="container-login100-form-btn mt-3">
-						<button class="login100-form-btn">
-							Login
-						</button>
-					</div>
+                        <button type="submit" class="login100-form-btn" style="background-color: rgb(255, 136, 0) !important">
+                            Login
+                        </button>
+                    </div>
 				</form>
                 <div class="container">
-                    <div class="d-flex justify-content-between mb-4 mx-5">
-                        <a href="/login" class="text-decoration-none txt1">Login sebagai Admin</a>
+                    <div class="d-flex flex-row-reverse mb-4 mx-5">
                         <a href="/registeruser" class="text-decoration-none txt1">Registrasi</a>
                     </div>
                 </div>

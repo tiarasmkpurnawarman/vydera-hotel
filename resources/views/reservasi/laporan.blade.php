@@ -9,7 +9,8 @@
     </div>
     @endif
 
-    <h3 class="mb-4">PERIODE TRANSAKSI</h3>
+    <h5>Periode Transaksi</h5>
+    <hr>
     <form action="/laporan">
         <div class="row mb-3 align-items-center">
             <label for="" class="col-form-label col-2">Periode</label>
@@ -27,14 +28,19 @@
     <hr class="my-3">
 
     @if($tglAwal != '')
-    <h4 class="mb-3">Laporan Reservasi Hotel Tour Periode : <span class="text-danger fw-bold">{{
-            \Carbon\Carbon::parse($tglAwal)->isoFormat('DD MMMM YYYY') }} s.d {{
-            \Carbon\Carbon::parse($tglAkhir)->isoFormat('DD MMMM YYYY') }}</span></h4>
+    <h5 class="mb-3">
+        Laporan Reservasi Vydera Hotel Periode
+        <span class="text-danger fw-bold">
+            {{ \Carbon\Carbon::parse($tglAwal)->isoFormat('DD MMMM YYYY') }}
+            s.d
+            {{ \Carbon\Carbon::parse($tglAkhir)->isoFormat('DD MMMM YYYY') }}
+        </span>
+    </h5>
     @else
-    <h4 class="mb-3">Laporan Reservasi Hotel Tour Seluruh Periode</h4>
+        <h5 class="mb-3">Laporan Reservasi Vydera Hotel Seluruh Periode</h5>
     @endif
 
-    <table id="tabelLaporan" class="table table-striped table-hover table-bordered">
+    <table id="tabelLaporan" class="table table-hover table-striped">
         <thead>
             <tr>
                 <th class="bg-dark text-light py-3">No.</th>

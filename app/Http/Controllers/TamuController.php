@@ -12,7 +12,7 @@ class TamuController extends Controller
     {
         $data = [
             'title' => 'Data Tamu ',
-            'page' => 'Data Tamu Hotel Hebat',
+            'page' => 'Data Tamu Hotel ',
             'tamu' => Tamu::all(),
         ];
 

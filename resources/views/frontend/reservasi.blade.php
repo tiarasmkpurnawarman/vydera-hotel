@@ -106,7 +106,7 @@
                             <a href="/" class="btn btn-secondary rounded-0 px-5">
                                 <i class="icon-action-undo"></i> Kembali
                             </a>
-                            <button type="submit" class="btn rounded-0 px-5" style="background-color: rgb(35, 142, 27)"
+                            <button type="submit" class="btn rounded-0 px-5" style="background-color: #e6820f"
                                 onclick="return confirm('Anda Akan Mengkonfirmasi Pemesanan Kamar Hotel Ini')">
                                 <i class="fa fa-floppy-o text-light">Konfirmasi Pesanan</i>
                             </button>

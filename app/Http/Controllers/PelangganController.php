@@ -11,7 +11,7 @@ class PelangganController extends Controller
     {
         $data = [
             'title' => 'Data Pelanggan ',
-            'page' => 'Data Pelanggan Cristal Hotel',
+            'page' => 'Data Pelanggan Vydera Hotel',
             'pelanggan' => Pelanggan::all(),
         ];
 

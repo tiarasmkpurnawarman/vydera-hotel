@@ -8,13 +8,13 @@
                 <div class="col-8">
                     <div class="title text-center">
                         <h3 class="fs-1">KAMAR DI</h3>
-                        <h1 class="text-center fw-normal">Vydera </h1>
-                        <p class="lead text-light text-center">Temukan kenyamanan dalam setiap perjalanan.</p>
+                        <h1 class="text-center fw-normal">Vydera Hotel</h1>
+                        <p class="lead text-light text-center">Temukan kenyamanan dalam setiap pilihan kamar.</p>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+</section>
     {{-- End of heroFasilitas --}}
 
     {{-- Room Detail --}}
@@ -23,7 +23,7 @@
             <h1 class="text-center mb-4">Pilihan Kamar Kami</h1>
             <p class="lead text-center mb-5">Temukan beragam pilihan kamar dengan desain elegan, fasilitas modern, dan
                 suasana yang nyaman. Pilih tipe kamar yang sesuai dengan kebutuhan Anda dan nikmati pengalaman menginap di
-                Vydera .</p>
+                Vydera.</p>
             @foreach ($kamar as $index => $item)
                 @if ($index % 2 == 0)
                     <div class="row align-items-center mb-5">
@@ -34,7 +34,7 @@
                         <div class="col-6 text-light ps-5">
                             <h3 class="text-info" style="color: rgb(255, 136, 0) !important">{{ $item->tipe }} Room</h3>
                             <p>{{ $item->detail }}</p>
-                            <h5 class="text-success">Fasilitas Kamar</h5>
+                            <h5 class="judul-fasilitas">Fasilitas Kamar</h5>
                             <ul>
                                 @foreach ($item->detailfasilitas as $fasilitas)
                                     <li>{{ $fasilitas->fasilitas->nama }}</li>
@@ -49,7 +49,7 @@
                         <div class="col-6 text-light ps-5">
                             <h3 class="text-info" style="color: rgb(255, 136, 0) !important">{{ $item->tipe }} Room</h3>
                             <p>{{ $item->detail }}</p>
-                            <h5 class="text-success">Fasilitas Kamar</h5>
+                            <h5 class="judul-fasilitas">Fasilitas Kamar</h5>
                             <ul>
                                 @foreach ($item->detailfasilitas as $fasilitas)
                                     <li>{{ $fasilitas->fasilitas->nama }}</li>

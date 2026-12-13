@@ -44,13 +44,16 @@
         <!-- partial:partials/_navbar.html -->
         <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
             <div class=" navbar-brand-wrapper d-flex align-items-center justify-content-center">
-                <a class="navbar-brand d-flex justify-content-center brand-logo" href="/" target="_blank">
-                    <img src="/images/	logo-hotel.png" alt="logo" class="logo-dark mt-3 mb-3"
-                        style="height:100px;" />
-                    {{-- <span class="h5 text-light">Hotel Vydera </span> --}}
+                <a class="navbar-brand d-flex justify-content-center align-items-center brand-logo" href="/dashboard">
+                    <span style="font-family: Georgia, serif; font-size: 24px; font-weight: 500; color: #FFFFFF;">
+                        Vydera Hotel
+                    </span>
                 </a>
-                <a class="navbar-brand brand-logo-mini" href="/dashboard"><img
-                        src="/vendor/stellar/assets/images/logo-mini.svg" alt="logo" /></a>
+                <a class="navbar-brand brand-logo-mini" href="/dashboard">
+                    <span style="font-family: Georgia, serif; font-size: 20px; color: #FFFFFF;">
+                        VH
+                    </span>
+                </a>
                 {{-- <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
               <span class="icon-menu"></span>
             </button> --}}
@@ -65,20 +68,34 @@
                                 src="{{ asset('storage/profile/' . auth('admin')->user()->photo) }}"
                                 alt="Profile image"> <span class="font-weight-normal"> {{ auth('admin')->user()->nama }}
                             </span></a>
-                        <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="UserDropdown">
-                            <div class="dropdown-header text-center">
-                                <img class="img-md rounded-circle"
+                        <div class="dropdown-menu dropdown-menu-end navbar-dropdown shadow"
+                            aria-labelledby="UserDropdown"
+                            style="right: 15px !important; left: auto !important; min-width: 220px; border-radius: 12px; margin-top: 8px;">
+                            <div class="dropdown-header text-center p-3">
+                                <img class="rounded-circle"
                                     src="{{ asset('storage/profile/' . auth('admin')->user()->photo) }}"
-                                    alt="Profile image" width="100px">
-                                <p class="mb-1 mt-3">{{ auth('admin')->user()->nama }}</p>
-                                <p class="font-weight-light text-muted mb-0">{{ auth('admin')->user()->email }}</p>
-                                <hr class="mb-0">
-                                <a class="dropdown-item d-flex justify-content-center ms-0 mx-0" href="/logout">
-                                    <i class=" icon-power text-primary me-2"></i> Logout
+                                    alt="Profile image"
+                                    style="width: 70px; height: 70px; object-fit: cover;">
+                                <p class="mb-1 mt-3 fw-semibold">
+                                    {{ auth('admin')->user()->nama }}
+                                </p>
+                                <p class="text-muted mb-0" style="font-size: 13px;">
+                                    {{ auth('admin')->user()->email }}
+                                </p>
+                                <hr class="my-3">
+                                @if(auth('admin')->user()->level == 'admin')
+                                    <a class="dropdown-item d-flex justify-content-center align-items-center mx-0 rounded-3 mb-2"
+                                        href="/user/edit/{{ auth('admin')->user()->id }}">
+                                        <i class="icon-user text-primary me-2"></i>
+                                        Profil Saya
+                                    </a>
+                                @endif
+                                <a class="dropdown-item d-flex justify-content-center align-items-center mx-0 rounded-3"
+                                    href="/logout">
+                                    <i class="icon-power text-danger me-2"></i>
+                                    Logout
                                 </a>
                             </div>
-                            {{-- <a class="dropdown-item" href="/profile"><i
-                                    class="dropdown-item-icon icon-user text-primary"></i> My Profile </a> --}}
                         </div>
                     </li>
                 </ul>
@@ -100,15 +117,16 @@
                 </div>
                 <!-- content-wrapper ends -->
                 <!-- partial:partials/_footer.html -->
-                <footer class="footer">
-                    <div class="d-sm-flex justify-content-center justify-content-sm-between">
-                        <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright © 2024
-                            Stellar. All rights reserved. <a href="#"> Terms of use</a><a href="#">Privacy
-                                Policy</a></span>
-                        <span class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center">Hand-crafted & made
-                            with <i class="icon-heart text-danger"></i></span>
-                    </div>
-                </footer>
+            <footer class="footer">
+                <div class="d-sm-flex justify-content-center justify-content-sm-between">
+                    <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">
+                        Copyright © {{ date('Y') }} Vydera Hotel. All Rights Reserved.
+                    </span>
+                    <span class="text-muted float-none float-sm-right d-block text-center">
+                        Dashboard by Stellar Admin
+                    </span>
+                </div>
+            </footer>
                 <!-- partial -->
             </div>
             <!-- main-panel ends -->

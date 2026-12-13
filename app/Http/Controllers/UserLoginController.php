@@ -73,6 +73,41 @@ class UserLoginController extends Controller
         return back()->with('info', 'Username atau password Anda salah!');
     }
 
+    public function profil()
+    {
+        $data = [
+            'title' => 'Profil Saya',
+            'active' => 'profil',
+            'pelanggan' => Auth::guard('web')->user()
+        ];
+
+        return view('frontend.profil', $data);
+    }
+
+    public function updateProfil(Request $request)
+    {
+        $id = Auth::guard('web')->id();
+
+        $validateData = $request->validate([
+            'nama' => 'required|max:100',
+            'email' => 'required|email|unique:pelanggan,email,' . $id,
+            'no_hp' => 'required|digits_between:9,15'
+        ], [
+            'nama.required' => 'Nama lengkap harus diisi!',
+            'nama.max' => 'Nama maksimal 100 karakter!',
+            'email.required' => 'Email harus diisi!',
+            'email.email' => 'Format email tidak sesuai!',
+            'email.unique' => 'Email sudah digunakan!',
+            'no_hp.required' => 'Nomor HP harus diisi!',
+            'no_hp.digits_between' => 'Nomor HP harus terdiri dari 9 sampai 15 angka!'
+        ]);
+
+        $pelanggan = Pelanggan::findOrFail($id);
+        $pelanggan->update($validateData);
+
+        return redirect('/profil')->with('info', 'Profil berhasil diperbarui!');
+    }
+
     public function logout(Request $request): RedirectResponse
     {
         $request->session()->invalidate();
