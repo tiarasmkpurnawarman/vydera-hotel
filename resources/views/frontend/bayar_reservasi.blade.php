@@ -66,7 +66,11 @@
                                 <div class="mb-3">
                                     <label for="bukti" class="form-label">Upload Bukti Pembayaran</label>
                                     <input class="form-control" type="file" id="bukti" name="bukti"
-                                        onchange="return previewPhoto(event)" required>
+                                        accept=".jpg,.jpeg,.png,.webp" onchange="return previewPhoto(event)" required>
+                                    <small class="text-muted">Format JPG, JPEG, PNG atau WEBP. Maksimal 2 MB.</small>
+                                    @error('bukti')
+                                        <div class="text-danger">{{ $message }}</div>
+                                    @enderror
                                 </div>
                                 <button type="submit" class="btn text-light rounded-0 btn-lg mt-3"
                                     style="background-color: #e6820f"

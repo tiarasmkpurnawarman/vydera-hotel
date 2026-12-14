@@ -42,8 +42,9 @@ class FasilitasHotelController extends Controller
         ]);
 
         //Nilai Default
-        $validatedData['photo'] = ('upload.png');
-        $validatedData['status'] = ('nonaktif');
+        unset($validatedData['photoUpload']);
+        $validatedData['photo'] = 'upload.png';
+        $validatedData['status'] = 'nonaktif';
 
         if($request->file('photoUpload')){
             $file = $request->file('photoUpload');
@@ -77,7 +78,7 @@ class FasilitasHotelController extends Controller
             'nama_fasilitas' => 'required',
             'keterangan' => 'required',
             'status'=> 'required',
-            'photoUpload' => 'nullable|image|file|max:1024,' .$id,
+            'photoUpload' => 'nullable|image|file|max:1024,',
         ],[
             'nama' => 'Nama Fasilitas Harus Di isi!!',
             'keterangan' => 'Keterangan Fasilitas Harus Di isi!!',
@@ -86,7 +87,9 @@ class FasilitasHotelController extends Controller
             'photoUpload.max' => 'Ukuran gambar tidak boleh lebih dari 1MB!!',
         ]);
 
-       if($request->file('photoUpload')){
+        unset($validatedData['photoUpload']);
+
+        if($request->file('photoUpload')){
             $file = $request->file('photoUpload');
             $name = $file->getClientOriginalName();
             $file->storeAs('fasilitas_hotel', $name);
@@ -122,12 +125,21 @@ class FasilitasHotelController extends Controller
 
     public function destroy(FasilitasHotel $fasilitas)
     {
+        if ($fasilitas->status == 'aktif') {
+            return redirect('/fasilitashotel')->with('error', 'Fasilitas masih aktif, silakan nonaktifkan terlebih dahulu!');
+        }
+
         try {
             $fasilitas->delete();
-            unlink(public_path('storage/fasilitas_hotel/' . $fasilitas->photo));
-            return redirect('/fasilitashotel')->with('info', 'Data fasilitashotel Berhasil Dihapus');
+            $foto = public_path('storage/fasilitas_hotel/' . $fasilitas->photo);
+
+            if ($fasilitas->photo != 'upload.png' && is_file($foto)) {
+                unlink($foto);
+            }
+
+            return redirect('/fasilitashotel')->with('info', 'Data fasilitas hotel berhasil dihapus!');
         } catch (\Throwable $e) {
-            return redirect('/fasilitashotel')->with('error', 'Data fasilitashotel Gagal Dihapus');
+            return redirect('/fasilitashotel')->with('error', 'Data fasilitas hotel gagal dihapus!');
         }
     }
 }

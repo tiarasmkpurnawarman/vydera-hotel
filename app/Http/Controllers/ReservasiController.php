@@ -24,8 +24,9 @@ class ReservasiController extends Controller
 
     public function checkin(Reservasi $reservasi)
     {
-        $kamar = DetailKamar::where('kamar_id', $reservasi->kamar_id)->get();
-        $tamu = Tamu::where('status','nonaktif')->get();
+        $kamar = DetailKamar::where('kamar_id', $reservasi->kamar_id)
+            ->where('status', 'nonaktif')->get();
+        $tamu = Tamu::where('status', 'nonaktif')->get();
 
         $data = [
             'title'=> 'Proses Registrasi Checkin',
@@ -40,10 +41,55 @@ class ReservasiController extends Controller
 
     public function prosesCheckin(Request $request)
     {
+        $reservasi = Reservasi::findOrFail($request->reservasi_id);
         $detail = $request->detail_kamar_id;
-        if (!$detail) {
-            return redirect()->back()->with('info', 'Belum ada kamar yang dipilih. Pilih kamar terlebih dahulu!');
+
+        if ($reservasi->status != 'dibayar') {
+            return redirect('/reservasi')->with('info', 'Reservasi belum dapat diproses!');
         }
+
+        if (!$detail) {
+            return redirect()->back()->with('info', 'Pilih kamar terlebih dahulu!');
+        }
+
+        if (count($detail) != $reservasi->jml_kamar) {
+            return redirect()->back()->with('info', 'Jumlah kamar harus sesuai dengan pesanan!');
+        }
+
+        $tersedia = DetailKamar::where('kamar_id', $reservasi->kamar_id)
+            ->where('status', 'nonaktif')
+            ->whereIn('id', $detail)->count();
+
+        if ($tersedia != count($detail)) {
+            return redirect()->back()->with('info', 'Kamar sudah digunakan atau tidak tersedia!');
+        }
+
+        $daftarTamu = [];
+
+        foreach ($detail as $id) {
+            if (empty($request->tamu[$id])) {
+                return redirect()->back()->with('info', 'Pilih tamu untuk setiap kamar!');
+            }
+
+            foreach ($request->tamu[$id] as $item) {
+                if (in_array($item, $daftarTamu)) {
+                    return redirect()->back()->with('info', 'Tamu tidak boleh dipilih lebih dari satu kali!');
+                }
+                $daftarTamu[] = $item;
+            }
+        }
+
+        if (count($daftarTamu) != $reservasi->jml_tamu) {
+            return redirect()->back()->with('info', 'Jumlah tamu harus sesuai dengan pesanan!');
+        }
+
+        $jumlahTamu = Tamu::whereIn('id', $daftarTamu)
+            ->where('status', 'nonaktif')->count();
+
+        if ($jumlahTamu != count($daftarTamu)) {
+            return redirect()->back()->with('info', 'Tamu tidak tersedia atau sedang menginap!');
+        }
+
         $jmlDetail = count($detail);
         for ($i = 0; $i < $jmlDetail; $i++) {
             $tamu = $request->tamu[$detail[$i]];
@@ -51,14 +97,14 @@ class ReservasiController extends Controller
             $data = [
                 'reservasi_id' => $request->reservasi_id,
                 'detail_kamar_id' => $detail[$i],
-                'tgl_checkin' => $request->tgl_checkin,
+                'tgl_checkin' => Carbon::now(),
                 'tamu' => $strTamu,
                 'status' => 'checkin'
             ];
 
             DetailReservasi::create($data);
 
-            // Ubah status kamar menjadi nonaktif
+            //Ubah status kamar menjadi aktif
             $kamar = DetailKamar::where('id', $detail[$i])->first();
             $kamar->update(['status' => 'aktif']);
 
@@ -68,15 +114,17 @@ class ReservasiController extends Controller
             }
         }
 
-        // Ubah status reservasi menjadi checkin
-        $reservasi = Reservasi::find($request->reservasi_id);
+        //Ubah status reservasi menjadi checkin
         $reservasi->update(['status' => 'checkin']);
-
         return redirect('/reservasi')->with('info', 'Proses checkin berhasil dikonfirmasi!');
     }
 
     public function checkout(Reservasi $reservasi)
     {
+        if ($reservasi->status != 'checkin') {
+            return redirect('/reservasi')->with('info', 'Tamu belum melakukan checkin!');
+        }
+
         // mendapatkan detail reservasi dan merubah status dan tanggal checkout
         $detail = DetailReservasi::where('reservasi_id', $reservasi->id)->get();
         $tamu = "";

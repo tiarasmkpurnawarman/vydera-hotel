@@ -42,7 +42,7 @@
             </div>
         </div>
         <h3 class="m-0 my-3">Pilih Kamar</h3>
-        <p>Silahkan klik tombol kamar yang akan dipilih di bawah ini yang berwarna hijau!</p>
+        <p>Silakan pilih nomor kamar yang tersedia, kemudian tentukan tamu yang akan menempati setiap kamar.</p>
         <div class="d-flex">
             @foreach ($kamar as $item)
                 <button class="btn btn-warning text-center me-2 text-light p-3 rounded-4 shadow cursor-pointer tombolCheck"

@@ -8,11 +8,14 @@ use App\Models\Reservasi;
 use Illuminate\Http\Request;
 use App\Models\FasilitasHotel;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+
 
 class FrontendController extends Controller
 {
     public function home()
     {
+        
         $data = [
             'title' => 'Beranda',
             'active' => 'home',
@@ -61,48 +64,69 @@ class FrontendController extends Controller
 
     public function cekKamar(Request $request)
     {
-            $tglDatang = $request->tgl_datang;
-            $tglPulang = $request->tgl_pulang;
-            $jmlPesan = $request->jml_kamar;
-            $jmlTamu = $request->jml_tamu;
+        $request->validate([
+            'tgl_datang' => 'required|date|after_or_equal:today',
+            'tgl_pulang' => 'required|date|after:tgl_datang',
+            'jml_tamu' => 'required|integer|min:1|gte:jml_kamar',
+            'jml_kamar' => 'required|integer|min:1',
+        ], [
+            'tgl_datang.required' => 'Tanggal datang harus diisi!',
+            'tgl_datang.after_or_equal' => 'Tanggal datang tidak boleh sebelum hari ini!',
+            'tgl_pulang.required' => 'Tanggal pulang harus diisi!',
+            'tgl_pulang.after' => 'Tanggal pulang harus setelah tanggal datang!',
+            'jml_tamu.required' => 'Jumlah tamu harus diisi!',
+            'jml_tamu.integer' => 'Jumlah tamu harus berupa bilangan bulat!',
+            'jml_tamu.min' => 'Jumlah tamu minimal 1 orang!',
+            'jml_tamu.gte' => 'Jumlah tamu tidak boleh kurang dari jumlah kamar!',
+            'jml_kamar.required' => 'Jumlah kamar harus diisi!',
+            'jml_kamar.integer' => 'Jumlah kamar harus berupa bilangan bulat!',
+            'jml_kamar.min' => 'Jumlah kamar minimal 1 kamar!',
+        ]);
 
-            $kamar = Kamar::with('reservasi')->get(); //eager loading relationship ORM
+        $tglDatang = $request->tgl_datang;
+        $tglPulang = $request->tgl_pulang;
+        $jmlPesan = $request->jml_kamar;
+        $jmlTamu = $request->jml_tamu;
 
-            //cek kamar yang dipergunakan dalam reservasi (kamar yang di booking dengan waktu yang sama)
-            $kamar_filter = $kamar->filter(function ($kamar) use ($tglDatang, $tglPulang){
-                return $kamar->reservasi->contains(function ($reservasi) use ($tglDatang, $tglPulang) {
-                    return $reservasi->tgl_datang <= $tglPulang && $reservasi->tgl_pulang > $tglDatang;
-                });
-            });
+        $kamar = Kamar::with('reservasi')->get();
+        $jmlKamar = [];
 
-            
-            // dd($kamar_filter);
-            
-            $jmlKamar = [];
-            foreach($kamar as $kmr){
-                $jmlKamar[$kmr->id] = $kmr->jumlah; 
-                foreach($kamar_filter as $kf){
-                    $jmlKamarReservasi = $kf->reservasi()->sum('jml_kamar');
-                    if($kmr->id == $kf->id){
-                        $jmlKamar[$kmr->id] -= $jmlKamarReservasi;
+        foreach ($kamar as $kmr) {
+            $sisaKamar = $kmr->jumlah;
+            $tanggal = Carbon::parse($tglDatang);
+            while ($tanggal->lt(Carbon::parse($tglPulang))) {
+                $terpakai = 0;
+                $tgl = $tanggal->format('Y-m-d');
+
+                foreach ($kmr->reservasi as $reservasi) {
+                    if ($reservasi->tgl_datang <= $tgl && $reservasi->tgl_pulang > $tgl) {
+                        if ($reservasi->status == 'dipesan' || $reservasi->status == 'dibayar' || $reservasi->status == 'checkin') {
+                            $terpakai += $reservasi->jml_kamar;
+                        }
                     }
                 }
+
+                $tersedia = $kmr->jumlah - $terpakai;
+                if ($tersedia < $sisaKamar) {
+                    $sisaKamar = $tersedia;
+                }
+                $tanggal->addDay();
             }
+            
+            $jmlKamar[$kmr->id] = max(0, $sisaKamar);
+        }
 
-            // dd($jmlKamar);
-
-
-            $data = [
-                'title' => 'Kamar Yang Tersedia',
-                'active' => 'home',
-                'kamar' => Kamar::all(),
-                'jmlKamar' => $jmlKamar,
-                'tgl_datang' => $tglDatang,
-                'tgl_pulang' => $tglPulang,
-                'jml_kamar' => $jmlPesan,
-                'jml_tamu' => $jmlTamu,
-            ];
-            return view('frontend.cek_kamar', $data);
+        $data = [
+            'title' => 'Kamar Yang Tersedia',
+            'active' => 'home',
+            'kamar' => $kamar,
+            'jmlKamar' => $jmlKamar,
+            'tgl_datang' => $tglDatang,
+            'tgl_pulang' => $tglPulang,
+            'jml_kamar' => $jmlPesan,
+            'jml_tamu' => $jmlTamu,
+        ];
+        return view('frontend.cek_kamar', $data);
     }
 
     public function reservasi(Request $request)
@@ -119,7 +143,7 @@ class FrontendController extends Controller
 
         $datang = Carbon::parse($tglDatang);
         $pulang = Carbon::parse($tglPulang);
-        $jmlHari = $pulang->diff($datang)->day;
+        $jmlHari = (int) $datang->diffInDays($pulang);
 
 
         //Hitung Total Bayar
@@ -156,22 +180,68 @@ class FrontendController extends Controller
 
     public function konfirmasi(Request $request)
     {
-        $data = [
-            'pelanggan_id' => $request->pelanggan_id,
-            'kamar_id' => $request->kamar_id,
-            'kode' => $request->kode,
-            'tgl_reservasi' => Carbon::now(),
-            'tgl_expired' =>  Carbon::now()->addHours(12),
-            'tgl_datang' => $request->tgl_datang,
-            'tgl_pulang' => $request->tgl_pulang,
-            'jml_kamar' => $request->jml_kamar,
-            'jml_tamu' => $request->jml_tamu,
-            'total_bayar' => $request->total_bayar,
-            'status' => 'dipesan',
-        ];
+        $request->validate([
+            'kamar_id' => 'required|integer|exists:kamar,id',
+            'kode' => 'required|string|max:100',
+            'tgl_datang' => 'required|date|after_or_equal:today',
+            'tgl_pulang' => 'required|date|after:tgl_datang',
+            'jml_kamar' => 'required|integer|min:1',
+            'jml_tamu' => 'required|integer|min:1|gte:jml_kamar',
+        ]);
 
-        Reservasi::create($data);
-        return redirect()->route('home')->with('info','Reservasi hotel berasil dibuat, cek reservasi anda untuk segera melakukan pembayaran!');
+        return DB::transaction(function () use ($request) {
+            $kamar = Kamar::lockForUpdate()->findOrFail($request->kamar_id);
+
+            if (Reservasi::where('kode', $request->kode)->exists()) {
+                return redirect('/getreservasi')->with('info', 'Pesanan sudah tercatat!');
+            }
+
+            $tglDatang = $request->tgl_datang;
+            $tglPulang = $request->tgl_pulang;
+            $tanggal = Carbon::parse($tglDatang);
+            $pulang = Carbon::parse($tglPulang);
+
+            //Cek kembali ketersediaan kamar
+            while ($tanggal->lt($pulang)) {
+                $terpakai = Reservasi::where('kamar_id', $kamar->id)
+                    ->where('tgl_datang', '<=', $tanggal->format('Y-m-d'))
+                    ->where('tgl_pulang', '>', $tanggal->format('Y-m-d'))
+                    ->whereIn('status', ['dipesan', 'dibayar', 'checkin'])
+                    ->sum('jml_kamar');
+
+                $tersedia = $kamar->jumlah - $terpakai;
+
+                if ($tersedia < $request->jml_kamar) {
+                    return redirect('/')->withErrors([
+                        'kamar' => 'Maaf, jumlah kamar tidak mencukupi. Silakan pilih tanggal lain!'
+                    ]);
+                }
+
+                $tanggal->addDay();
+            }
+
+            //Hitung total pembayaran
+            $datang = Carbon::parse($tglDatang);
+            $jmlHari = (int) $datang->diffInDays($pulang);
+            $total_bayar = $kamar->harga * $jmlHari * $request->jml_kamar;
+
+            $data = [
+                'pelanggan_id' => Auth::user()->id,
+                'kamar_id' => $kamar->id,
+                'kode' => $request->kode,
+                'tgl_reservasi' => Carbon::now(),
+                'tgl_expired' => Carbon::now()->addHours(12),
+                'tgl_datang' => $tglDatang,
+                'tgl_pulang' => $tglPulang,
+                'jml_kamar' => $request->jml_kamar,
+                'jml_tamu' => $request->jml_tamu,
+                'total_bayar' => $total_bayar,
+                'status' => 'dipesan',
+            ];
+
+            Reservasi::create($data);
+            return redirect()->route('home')->with('info', 'Reservasi hotel berhasil dibuat. Silakan cek reservasi Anda untuk melakukan pembayaran!');
+        });
     }
 
     public function getReservasi(){
@@ -187,35 +257,79 @@ class FrontendController extends Controller
 
     public function bayarReservasi(Reservasi $reservasi)
     {
+        if ($reservasi->pelanggan_id != Auth::user()->id) {
+            abort(403);
+        }
+
+        if ($reservasi->status != 'dipesan') {
+            return redirect('/getreservasi');
+        }
+
         $data = [
             'title' => 'Konfirmasi Pembayaran',
             'active' => 'pembayaran',
             'reservasi' => $reservasi,
         ];
+
         return view('frontend.bayar_reservasi', $data);
     }
 
     public function konfirmasiBayar(Request $request)
     {
-        $reservasi = Reservasi::find($request->id);
+        $reservasi = Reservasi::findOrFail($request->id);
+
+        if ($reservasi->pelanggan_id != Auth::user()->id) {
+            abort(403);
+        }
+
+        if ($reservasi->status != 'dipesan') {
+            return redirect('/getreservasi');
+        }
+
+        $request->validate([
+            'bukti' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
+        ], [
+            'bukti.required' => 'Bukti pembayaran harus diupload!',
+            'bukti.image' => 'Bukti pembayaran harus berupa gambar!',
+            'bukti.mimes' => 'Format gambar harus JPG, JPEG, PNG atau WEBP!',
+            'bukti.max' => 'Ukuran gambar maksimal 2 MB!',
+        ]);
+
         $namaFile = $request->file('bukti')->hashName();
-        $request->file('bukti')->storeAs('bukti',$namaFile);
+        $upload = $request->file('bukti')->storeAs('bukti', $namaFile);
+
+        if (!$upload) {
+            return back()->withErrors([
+                'bukti' => 'Bukti pembayaran gagal diupload!'
+            ]);
+        }
+
         $data = [
             'bukti' => $namaFile,
             'status' => 'dibayar'
         ];
 
         $reservasi->update($data);
-        return redirect('/getreservasi')->with('info','Pesanan berhasil dibayar!!');
+        return redirect('/getreservasi')->with('info', 'Bukti pembayaran berhasil diupload!');
     }
 
     public function cetakInvoice(Reservasi $reservasi)
     {
+        if ($reservasi->pelanggan_id != Auth::user()->id) {
+            abort(403);
+        }
+
+        if ($reservasi->status != 'dibayar' && $reservasi->status != 'checkin' && $reservasi->status != 'selesai') {
+            return redirect('/getreservasi');
+        }
+
         $data = [
-            'title' => 'Konfirmasi Pembayaran',
+            'title' => 'Invoice Reservasi',
             'active' => 'pembayaran',
             'reservasi' => $reservasi,
         ];
+
         return view('frontend.cetak_invoice', $data);
     }
 }
+

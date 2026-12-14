@@ -3,6 +3,13 @@
 @section('isi')
     {{-- Hero Image --}}
     <section id="hero">
+        @if ($errors->any())
+            <div class="alert alert-danger alert-dismissible fade show position-absolute py-3 text-center mt-3"
+                role="alert" style="z-index:999; left:50%; transform:translateX(-50%)">
+                {{ $errors->first() }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
         @if (session('info'))
             <div class="alert alert-warning alert-dismissible fade show position-absolute py-4 text-center mt-3"
                 role="alert" style="z-index:999; left:50%; transform:translateX(-50%)">
@@ -18,31 +25,6 @@
                         <p class="lead text-light text-center">Temukan kenyamanan dalam setiap perjalanan.</p>
                     </div>
                 </div>
-                {{-- <div class="col-5 p-5">
-                    <form action="/cekkamar" class="p-4 shadow" method="POST">
-                        @csrf
-                        <h3 class="text-warning mb-3">Reservasi</h3>
-                        <div class="form-group mb-3">
-                            <label for="" class="mb-2">Tanggal Datang</label>
-                            <input type="date" class="form-control rounded-0 " name="tgl_datang" id="tgl_datang" required>
-                        </div>
-                        <div class="form-group mb-3">
-                            <label for="" class="mb-2">Tanggal Pulang</label>
-                            <input type="date" class="form-control rounded-0 " name="tgl_pulang" id="tgl_pulang" required disabled>
-                        </div>
-                        <div class="form-group row mb-4">
-                            <div class="col-6">
-                                <label for="" class="mb-2">Jumlah Tamu</label>
-                                <input type="number" class="form-control rounded-0 " name="jml_tamu" required>
-                            </div>
-                            <div class="col-6">
-                                <label for="" class="mb-2">Jumlah Kamar</label>
-                                <input type="number" class="form-control rounded-0 " name="jml_kamar" required>
-                            </div>
-                        </div>
-                        <button type="submit" class="btn btn-warning rounded-0 fw-bold">Check Availabilty</button>
-                    </form>
-                </div> --}}
             </div>
         </div>
     </section>
@@ -72,11 +54,11 @@
                         </div>
                         <div class="col-2 mt-5 mb-3">
                             <label for="" class="mb-2 text-light">Jumlah Tamu</label>
-                            <input type="number" class="form-control rounded-0 " name="jml_tamu" required>
+                            <input type="number" class="form-control rounded-0 " name="jml_tamu" min="1" required>
                         </div>
                         <div class="col-2 mt-5 mb-3">
                             <label for="" class="mb-2 text-light">Jumlah Kamar</label>
-                            <input type="number" class="form-control rounded-0 " name="jml_kamar" required>
+                            <input type="number" class="form-control rounded-0 " name="jml_kamar" min="1" required>
                         </div>
                         <div class="col-2 mt-5">
                             <button type="submit" class="btn rounded-0 fw-bold"
@@ -335,11 +317,11 @@
                         <div class="form-group row mb-4">
                             <div class="col-6">
                                 <label for="" class="mb-2 text-light">Jumlah Tamu</label>
-                                <input type="number" class="form-control rounded-0 " name="jml_tamu" required>
+                                <input type="number" class="form-control rounded-0 " name="jml_tamu" min="1" required>
                             </div>
                             <div class="col-6">
                                 <label for="" class="mb-2 text-light">Jumlah Kamar</label>
-                                <input type="number" class="form-control rounded-0 " name="jml_kamar" required>
+                                <input type="number" class="form-control rounded-0 " name="jml_kamar" min="1" required>
                             </div>
                         </div>
                         <div class="d-grid">

@@ -90,16 +90,14 @@ class UserController extends Controller
             'photoUpload.max' => 'Ukuran gambar tidak boleh lebih dari 1MB!'
         ]);
 
-        if($request->file('photoUpload')){
+        unset($validatedData['photoUpload']);
+
+        if ($request->file('photoUpload')) {
             $file = $request->file('photoUpload');
             $name = $file->hashName();
             $file->storeAs('profile', $name);
             $validatedData['photo'] = $name;
-
-            if($request->photoLama != null){
-                unlink(public_path('storage/profile/' . $request->photoLama));
-            }
-        };
+        }
 
         $user = User::find($id);
         $user->update($validatedData);
@@ -113,8 +111,10 @@ class UserController extends Controller
             return redirect('/user')->with('error', 'Data user gagal dihapus, Karena sedang aktif!');
         }else{
             $user->delete();
-            if($user->photo){
-                unlink(public_path('storage/profile/' . $user->photo));
+            $foto = public_path('storage/profile/' . $user->photo);
+
+            if ($user->photo && $user->photo != 'admin.png' && is_file($foto)) {
+                unlink($foto);
             }
             return redirect('/user')->with('info', 'Data user Berhasil Dihapus');
         }

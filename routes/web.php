@@ -145,7 +145,3 @@ Route::middleware('IsPelanggan')->group(function (){
     Route::post('/profil', [UserLoginController::class, 'updateProfil']);
 });
 
-Route::middleware(['IsAdmin', 'OnlyAdmin'])->group(function () {
-    Route::get('/pesan', [PesanController::class, 'index']);
-    Route::delete('/pesan/{pesan}', [PesanController::class, 'destroy']);
-});

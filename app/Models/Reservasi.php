@@ -37,4 +37,5 @@ class Reservasi extends Model
     {
         return $this->belongsTo(Pelanggan::class);
     }
+    
 }

@@ -26,6 +26,7 @@ return new class extends Migration
             $table->integer('jml_kamar');
             $table->integer('jml_tamu');
             $table->integer('total_bayar');
+            $table->string('bukti')->nullable();
             $table->timestamps();
             $table->timestamp('deleted_at')->nullable();
             $table->foreign('kamar_id')->references('id')->on('kamar');

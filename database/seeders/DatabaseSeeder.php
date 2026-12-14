@@ -28,7 +28,7 @@ class DatabaseSeeder extends Seeder
                 'password' => bcrypt('admin'),
                 'level' => 'admin',
                 'status' => 'aktif',
-                'photo' => 'fadel.jpeg'
+                'photo' => 'admin.png'
             ],
             [
                 'username' => 'resepsionis',
@@ -47,28 +47,28 @@ class DatabaseSeeder extends Seeder
         }
 
        $dataKamar = [
-            [
-                'tipe' => 'Deluxe',
-                'harga' => 850000,
-                'detail' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis animi harum officiis, ducimus praesentium labore ipsum voluptates illum ipsam voluptas hic eligendi tempora ab totam aliquam? Maiores nulla labore ratione.',
-                'photo' => 'deluxe.jpg',
-                'jumlah' => 4
-            ],
-            [
-                'tipe' => 'Superior',
-                'harga' => 750000,
-                'detail' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quo esse optio neque repellendus, minus perferendis debitis sequi placeat natus! Quas labore culpa asperiores et dolor praesentium officiis cum nostrum, quos minima, repellendus eum rerum ipsam.',
-                'photo' => 'superior.jpg',
-                'jumlah' => 4
-            ],
-            [
-                'tipe' => 'Executive',
-                'harga' => 1000000,
-                'detail' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum, cum deserunt voluptatibus consectetur quas sequi nostrum mollitia. Maiores praesentium adipisci quia placeat similique, mollitia veritatis facere necessitatibus. Architecto expedita, veniam voluptates, impedit quos exercitationem quaerat ea sunt odio aperiam iste.',
-                'photo' => 'executive.webp',
-                'jumlah' => 4,
-            ],
-       ];
+        [
+            'tipe' => 'Deluxe King',
+            'harga' => 850000,
+            'detail' => 'Nikmati kenyamanan beristirahat dalam suasana kamar yang memadukan sentuhan klasik dan desain modern. Deluxe King Room dilengkapi dengan tempat tidur berukuran king size, area bersantai, televisi, serta fasilitas pembuat kopi dan teh. Pencahayaan yang hangat dan interior yang elegan menghadirkan suasana nyaman untuk beristirahat setelah menjalani berbagai aktivitas.',
+            'photo' => 'deluxe_cruise_king_1.jpg',
+            'jumlah' => 4
+        ],
+        [
+            'tipe' => 'Superior City View',
+            'harga' => 750000,
+            'detail' => 'Awali hari Anda dengan menikmati pemandangan kota dari balik jendela kamar yang luas. Superior City View Room menghadirkan suasana hangat melalui perpaduan interior klasik, pencahayaan alami, dan pilihan furnitur yang nyaman. Dilengkapi dengan tempat tidur, televisi, serta kamar mandi pribadi untuk memenuhi kebutuhan Anda selama menginap.',
+            'photo' => '6K7u1OrSfwDLjui6dCCO3sjpaAWEV4mR5eyZoM4q.jpg',
+            'jumlah' => 4
+        ],
+        [
+            'tipe' => 'Executive Imperial',
+            'harga' => 1000000,
+            'detail' => 'Rasakan pengalaman menginap yang lebih eksklusif bersama Executive Imperial Room. Mengusung desain interior bergaya klasik Eropa dengan detail dekorasi yang elegan, kamar ini menawarkan ruang beristirahat yang luas dan suasana penuh ketenangan. Tempat tidur yang nyaman, area bersantai, fasilitas pembuat kopi, televisi LED, serta kamar mandi pribadi dengan bathtub melengkapi kebutuhan Anda selama menginap.',
+            'photo' => 'Dm1MUrU2TuuWJA37T5X70j7UPMqGc4jJ28y239iA.jpg',
+            'jumlah' => 4
+        ],
+    ];
 
        foreach($dataKamar as $kamar){
             Kamar::create($kamar);
@@ -256,7 +256,7 @@ class DatabaseSeeder extends Seeder
        $dataFasilitasHotel = [
         [
             'nama_fasilitas' => 'Kolam Renang',
-            'keterangan' => 'Kolam renang di Cristal Hotel adalah fasilitas rekreasi yang menawarkan pengalaman berenang yang menyenangkan dan tempat yang ideal untuk berenang, relaksasi, dan menikmati waktu bersama keluarga atau teman.',
+            'keterangan' => 'Kolam renang di Vydera Hotel adalah fasilitas rekreasi yang menawarkan pengalaman berenang yang menyenangkan dan tempat yang ideal untuk berenang, relaksasi, dan menikmati waktu bersama keluarga atau teman.',
             'photo' => 'swimmingpool.jpg',
             'status' => 'aktif',
 
@@ -270,21 +270,21 @@ class DatabaseSeeder extends Seeder
         ],
         [
             'nama_fasilitas' => 'Area Parkir',
-            'keterangan' => 'Area parkir di Cristal Hotel adalah fasilitas yang nyaman dan aman untuk tamu yang membawa kendaraan',
+            'keterangan' => 'Area parkir di Vydera Hotel adalah fasilitas yang nyaman dan aman untuk tamu yang membawa kendaraan',
             'photo' => 'parking.jpg',
             'status' => 'aktif',
 
         ],
         [
             'nama_fasilitas' => 'Meeting Room',
-            'keterangan' => 'Meet Room di Cristal Hotel adalah ruang pertemuan yang luas dan modern, dengan kapasitas hingga 100 orang. Ruangan ini dilengkapi dengan fasilitas audio-visual lengkap, termasuk proyektor, layar, dan sound system, serta Wi-Fi cepat dan stabil.',
+            'keterangan' => 'Meet Room di Vydera Hotel adalah ruang pertemuan yang luas dan modern, dengan kapasitas hingga 100 orang. Ruangan ini dilengkapi dengan fasilitas audio-visual lengkap, termasuk proyektor, layar, dan sound system, serta Wi-Fi cepat dan stabil.',
             'photo' => 'meet-room.webp',
             'status' => 'aktif',
 
         ],
         [
             'nama_fasilitas' => 'Gym Area',
-            'keterangan' => 'Gym di Cristal Hotel adalah fasilitas kebugaran yang modern dan lengkap, dirancang untuk membantu tamu-tamu menjaga kesehatan dan kebugaran tubuh selama menginap.',
+            'keterangan' => 'Gym di Vydera Hotel adalah fasilitas kebugaran yang modern dan lengkap, dirancang untuk membantu tamu-tamu menjaga kesehatan dan kebugaran tubuh selama menginap.',
             'photo' => 'gym-area.jpg',
             'status' => 'aktif',
 
@@ -318,7 +318,7 @@ class DatabaseSeeder extends Seeder
         [
             'no_identitas' => '3214092212900001',
             'jenis_identitas' => 'ktp',
-            'nama_tamu' => 'Muchamad Fadel Nurhidayah',
+            'nama_tamu' => 'Rangga Aditya Pratama',
             'no_hp' => '081210319288',
             'jk' => 'l',
             'alamat' => 'situ cigangsa Purwakarta'

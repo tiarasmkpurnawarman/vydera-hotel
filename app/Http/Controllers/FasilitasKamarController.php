@@ -81,18 +81,16 @@ class FasilitasKamarController extends Controller
             'photoUpload.max' => 'Ukuran gambar tidak boleh lebih dari 1MB!!',
         ]);
 
+        unset($validatedData['photoUpload']);
+
         //Nilai Default
-        $validatedData['photo'] = ('upload.png');
+        $validatedData['photo'] = 'upload.png';
 
         if($request->file('photoUpload')){
             $file = $request->file('photoUpload');
             $name = $file->hashName();
             $file->storeAs('fasilitas', $name);
             $validatedData['photo'] = $name;
-
-            if($request->photoLama != null){
-                unlink(public_path('storage/fasilitas/' . $request->photoLama));
-            }
        };
        FasilitasKamar::create($validatedData);
        return redirect('/fasilitaskamar')->with('info','Data Kamar berhasil Ditambahkan !!');
@@ -115,7 +113,7 @@ class FasilitasKamarController extends Controller
         $validatedData = $request->validate([
             'nama' => 'required',
             'keterangan' => 'required',
-            'photoUpload' => 'nullable|image|file|max:1024' .$id,
+            'photoUpload' => 'nullable|image|file|max:1024',
         ],[
             'nama' => 'Nama Fasilitas Harus Di isi!!',
             'keterangan' => 'Keterangan Fasilitas Harus Di isi!!',
@@ -123,17 +121,14 @@ class FasilitasKamarController extends Controller
             'photoUpload.max' => 'Ukuran gambar tidak boleh lebih dari 1MB!!',
         ]);
 
-       if($request->file('photoUpload')){
+        unset($validatedData['photoUpload']);
+
+        if ($request->file('photoUpload')) {
             $file = $request->file('photoUpload');
             $name = $file->hashName();
             $file->storeAs('fasilitas', $name);
             $validatedData['photo'] = $name;
-
-            if($request->photoLama != null){
-                unlink(public_path('storage/fasilitas/' . $request->photoLama));
-            }
-       };
-
+        }
         
        $fasilitas = FasilitasKamar::find($id);
        $fasilitas->update($validatedData);
@@ -145,7 +140,11 @@ class FasilitasKamarController extends Controller
     {
         try {
             $fasilitas->delete();
-            unlink(public_path('storage/fasilitas/' . $fasilitas->photo));
+            $foto = public_path('storage/fasilitas/' . $fasilitas->photo);
+
+            if ($fasilitas->photo != 'upload.png' && is_file($foto)) {
+                unlink($foto);
+            }
             return redirect('/fasilitaskamar')->with('info', 'Data fasilitaskamar Berhasil Dihapus');
         } catch (\Throwable $e) {
             return redirect('/fasilitaskamar')->with('error', 'Data fasilitaskamar Gagal Dihapus, Karena sedang digunakan');

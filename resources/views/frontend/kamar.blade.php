@@ -3,6 +3,13 @@
 @section('isi')
     {{-- heroFasilitas --}}
     <section id="hero">
+        @if ($errors->any())
+            <div class="alert alert-danger alert-dismissible fade show position-absolute py-3 text-center mt-3"
+                role="alert" style="z-index:999; left:50%; transform:translateX(-50%)">
+                {{ $errors->first() }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
         <div class="container d-flex align-items-center text-light justify-content-center">
             <div class="row w-100 d-flex justify-content-center align-items-center">
                 <div class="col-8">
@@ -92,11 +99,11 @@
                         <div class="form-group row mb-4">
                             <div class="col-6">
                                 <label for="" class="mb-2 text-light">Jumlah Tamu</label>
-                                <input type="number" class="form-control rounded-0 " name="jml_tamu" required>
+                                <input type="number" class="form-control rounded-0 " name="jml_tamu" min="1" required>
                             </div>
                             <div class="col-6">
                                 <label for="" class="mb-2 text-light">Jumlah Kamar</label>
-                                <input type="number" class="form-control rounded-0 " name="jml_kamar" required>
+                                <input type="number" class="form-control rounded-0 " name="jml_kamar" min="1" required>
                             </div>
                         </div>
                         <div class="d-grid">

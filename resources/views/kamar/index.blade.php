@@ -118,7 +118,7 @@
                                 <td width="100px">Available</td>
                                 <td width="20px">:</td>
                                 @php
-                                    $available = \App\Models\detailKamar::where('status', 'nonaktif')
+                                    $available = \App\Models\DetailKamar::where('status', 'nonaktif')
                                         ->where('kamar_id', $room->id)
                                         ->get();
                                 @endphp
@@ -128,7 +128,7 @@
                                 <td>Used</td>
                                 <td>:</td>
                                 @php
-                                    $used = \App\Models\detailKamar::where('status', 'aktif')
+                                    $used = \App\Models\DetailKamar::where('status', 'aktif')
                                         ->where('kamar_id', $room->id)
                                         ->get();
                                 @endphp
@@ -138,6 +138,19 @@
                                 <td>Total</td>
                                 <td>:</td>
                                 <td>{{ $available->count() + $used->count() }} rooms</td>
+                            </tr>
+                            <tr>
+                                <td>Status saat ini</td>
+                                <td>:</td>
+                                <td>
+                                    @if ($available->count() + $used->count() == 0)
+                                        <span class="badge bg-secondary">Belum Ada Kamar</span>
+                                    @elseif ($available->count() == 0)
+                                        <span class="badge bg-danger">Penuh</span>
+                                    @else
+                                        <span class="badge bg-success">Tersedia</span>
+                                    @endif
+                                </td>
                             </tr>
                         </table>
                         <div class="rating d-flex gap-3 mt-3">

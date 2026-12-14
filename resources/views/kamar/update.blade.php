@@ -39,7 +39,7 @@
                         {{-- Upload Photo --}}
                         <div class="row my-4 align-items-center">
                             <div class="col-3">
-                                <img src="{{ asset('storage/kamar/' . ($kamar->photo ?? 'deluxe.jpg')) }}" alt="" class="img-thumbnail" width="120px" id="img-preview">
+                                <img src="{{ asset('storage/kamar/' . ($kamar->photo ?? 'tambah_kamar.png')) }}" alt="" class="img-thumbnail" width="120px" id="img-preview">
                             </div>
                             <div class="col-9">
                                 <label for="photoUpload" class="form-label">Upload Photo Disini</label>
